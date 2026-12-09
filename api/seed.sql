@@ -1,18 +1,19 @@
 INSERT INTO kategori (nama) VALUES
   ('Website'),
   ('Aplikasi'),
-  ('Data'),
-  ('Sistem Informasi'),
-  ('Desain');
+  ('Desain'),
+  ('Mobile'),
+  ('Lainnya')
+ON CONFLICT (nama) DO NOTHING;
 
 INSERT INTO item (judul, kategori_id, teknologi, tahun, tautan) VALUES
-  ('Kalkulator Uang Jajan', 2, 'HTML, CSS, JavaScript', 2026, 'https://codepen.io/learnically/pen/ExOPojd'),
-  ('Profil Mahasiswa Digital', 1, 'HTML dan CSS', 2026, 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content'),
-  ('Catatan Peminjaman Buku', 2, 'React dan Javascript', 2026, 'https://react.dev/learn'),
-  ('Daftar Belanja Harian', 2, 'HTML, CSS dan JavaScript', 2026, 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'),
-  ('Rekap Nilai Perkuliahan', 3, 'Javascript', 2026, 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'),
-  ('Inventaris Barang Kamar', 4, 'React dan Javascript', 2026, 'https://react.dev/learn'),
-  ('Desain Aplikasi Makanan', 5, 'Figma', 2026, 'https://www.figma.com/community'),
-  ('Pengingat Tugas Kuliah', 2, 'React dan Javascript', 2026, 'https://react.dev/learn'),
-  ('Informasi Jadwal Kuliah', 1, 'HTML, CSS dan JavaScript', 2026, 'https://developer.mozilla.org/en-US/docs/Learn_web_development'),
-  ('Grafik Pengeluaran Bulanan', 3, 'Phyton dan Matplotlib', 2026, 'https://www.freecodecamp.org/news/matplotlib-course-learn-python-data-visualization');
+  ('Sistem Informasi Akademik Kampus', 1, 'React, FastAPI, PostgreSQL', 2025, 'https://github.com/tarisa177/siakad'),
+  ('Website Portofolio Pribadi', 1, 'HTML, CSS, JavaScript', 2024, 'https://github.com/tarisa177/portofolio'),
+  ('Portal Berita Mahasiswa ITERA', 1, 'Next.js, Tailwind CSS', 2025, 'https://github.com/tarisa177/portal-berita'),
+  ('E-Commerce UMKM Lampung', 1, 'React, Node.js, PostgreSQL', 2026, 'https://github.com/tarisa177/umkm-lampung'),
+  ('Pengingat Tugas Kuliah', 2, 'React dan JavaScript', 2026, 'https://github.com/tarisa177/pengingat-tugas'),
+  ('Aplikasi Kasir Toko Kelontong', 2, 'Python, FastAPI, SQLite', 2025, 'https://github.com/tarisa177/kasir-app'),
+  ('Pencatat Keuangan Harian', 2, 'React Native, Firebase', 2025, 'https://github.com/tarisa177/keuangan-app'),
+  ('Absensi QR Code Kelas', 2, 'Flutter, REST API', 2026, 'https://github.com/tarisa177/absensi-qr'),
+  ('Redesign UI Aplikasi Perpustakaan', 3, 'Figma, Design System', 2024, 'https://figma.com/@tarisa177/perpus'),
+  ('Prototipe Dashboard Monitoring Energi', 3, 'Figma, Wireframing', 2026, 'https://figma.com/@tarisa177/energi');

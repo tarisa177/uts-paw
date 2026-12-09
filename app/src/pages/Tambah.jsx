@@ -20,22 +20,26 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault()
     if (form.judul.trim().length < 3) {
       setGalat('Judul proyek wajib diisi, minimal 3 karakter.')
       return
     }
 
-    tambah({
-      ...form,
-      id: String(Date.now()),
-      judul: form.judul.trim(),
-      teknologi: form.teknologi.trim() || 'Belum Ada',
-      tahun: Number(form.tahun),
-      tautan: form.tautan.trim() || 'Belum tersedia'
-    })
-    navigate('/koleksi')
+    try {
+      setGalat('')
+      await tambah({
+        judul: form.judul.trim(),
+        kategori: form.kategori,
+        teknologi: form.teknologi.trim() || 'Belum Ada',
+        tahun: Number(form.tahun),
+        tautan: form.tautan.trim() || 'Belum Tersedia',
+      })
+      navigate('/koleksi')
+    } catch (err) {
+      setGalat(err.message)
+    }
   }
 
   return (

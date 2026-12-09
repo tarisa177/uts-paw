@@ -6,8 +6,7 @@ import Kategori from './components/Kategori.jsx'
 import Informasi from './components/Informasi.jsx'
 import KartuItem from './components/KartuItem.jsx'
 
-
-// Contoh test. Tambahkan minimal 5 test buatan sendiri (butir rubrik F1).
+// Test 1: rute tidak dikenal menampilkan halaman 404
 test('rute tidak dikenal menampilkan 404', () => {
   render(
     <MemoryRouter initialEntries={['/tidak-ada']}>
@@ -16,13 +15,14 @@ test('rute tidak dikenal menampilkan 404', () => {
   )
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument()
 })
-// test 2
-test('Tampilan Kategori', () => { 
-  render(<Kategori kategori = "Aplikasi" />)
-expect(screen.getByText('Aplikasi')).toBeInTheDocument()
+
+// Test 2: komponen Kategori menampilkan nama kategori
+test('Tampilan Kategori', () => {
+  render(<Kategori kategori="Aplikasi" />)
+  expect(screen.getByText('Aplikasi')).toBeInTheDocument()
 })
 
-// test 3
+// Test 3: komponen Informasi menampilkan nilai teknologi dan tahun
 test('tampilan teknologi dan tahun', () => {
   const item = {
     teknologi: 'React dan JavaScript',
@@ -30,32 +30,31 @@ test('tampilan teknologi dan tahun', () => {
     tautan: 'https://react.dev/learn',
   }
 
-  render(<InfoProyek item={item} />)
+  render(<Informasi item={item} />)
 
   expect(screen.getByText('React dan JavaScript')).toBeInTheDocument()
   expect(screen.getByText('2026')).toBeInTheDocument()
 })
 
-// test 4 rampilan tautan 
-test('tampilan link', () => {
+// Test 4: komponen Informasi menampilkan label Teknologi dan Tahun
+test('tampilan label informasi', () => {
   const item = {
     teknologi: 'React dan JavaScript',
     tahun: 2026,
     tautan: 'https://react.dev/learn',
   }
 
-  render(<InfoProyek item={item} />)
+  render(<Informasi item={item} />)
 
-  const tautan = screen.getByRole('link', { name: 'Lihat' })
-
-  expect(tautan).toHaveAttribute('href', 'https://react.dev/learn')
+  expect(screen.getByText('Teknologi')).toBeInTheDocument()
+  expect(screen.getByText('Tahun')).toBeInTheDocument()
 })
 
-// test 5 tampilkan judul 
+// Test 5: komponen KartuItem menampilkan judul proyek sebagai tautan
 test('tampilkan judul', () => {
   const item = {
     id: '8',
-    judul: 'Pengingt Tugas Kuliah',
+    judul: 'Pengingat Tugas Kuliah',
     kategori: 'Aplikasi',
     teknologi: 'React dan JavaScript',
     tahun: 2026,
@@ -71,5 +70,3 @@ test('tampilkan judul', () => {
     screen.getByRole('link', { name: 'Pengingat Tugas Kuliah' }),
   ).toBeInTheDocument()
 })
-  
-
